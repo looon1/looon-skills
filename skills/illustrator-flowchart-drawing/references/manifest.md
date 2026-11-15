@@ -1,5 +1,7 @@
 # 文字与插画清单
 
+本页描述旧 `prepare_job.py` 清单与点文字实时 codec。新静态图默认标准 Arial、整段 AREA 文本框，使用 [paragraph-text.md](paragraph-text.md) 及 `prepare_native_scene.py`，不能用下面旧默认覆盖新要求。简单上下标的新入口使用同框字符格式；只有复杂公式保留 TeX 轮廓链路。
+
 JSON 清单由查看原图的 agent 编写。OCR 只能帮助提取，必须逐字核对。`labels` 仅登记普通文字；数学公式、含结构化上下标的表达式登记在同一输入清单的 `formulas` 数组，程序生成交付用 `formulas.json`，按 [公式排版与高保真验收](formulas-fidelity.md) 处理，不能把公式拆成多个 label。
 所有 `bounds` 都用原始图片左上角为原点的像素坐标 `[left, top, right, bottom]`，右、下边界不包含在内。label 可含换行。显式 `font_size` 和 `baseline` 决定文字度量；`bounds` 记录目标/修补区域。只有未指定字号时，才按真实墨迹边框整体等比拟合，不拉伸字形。
 
