@@ -17,7 +17,7 @@ Build the evidence chain before building slides. Never let slide layout determin
 - Read [references/reference-language-notes.md](references/reference-language-notes.md) when the user supplies a PPTX as a language, density, or speaker-note reference, or requests formal academic oral-report wording.
 - Read [references/precision-journal-club.md](references/precision-journal-club.md) for full-paper journal-club and lab-meeting requests, including 精讲, 逐图讲解, every/main Figure panel, or Results-heading-led structure.
 - Read [references/dry-run-evaluation.md](references/dry-run-evaluation.md) when the user asks to define rules, test the Skill, or evaluate it without producing a PPTX.
-- Read [references/style-system.md](references/style-system.md) before choosing a visual style or writing a deck plan.
+- Read [references/style-system.md](references/style-system.md) and [references/academic-typography.md](references/academic-typography.md) before choosing a visual style or writing a deck plan.
 - Read [references/nature-green-journal-club.md](references/nature-green-journal-club.md) when the user asks for the green version, selects `nature_green_journal_club`, or supplies the previously approved green journal-club reference.
 - Read [references/evaluation.md](references/evaluation.md) before final delivery.
 
@@ -83,9 +83,9 @@ Treat “没有把所有的图都用上” or “补齐全部子图” as a cove
 
 ### 3. Lock the deck contract and visual system
 
-Create `deck_brief.json`, `style_spec.json`, `deck_plan.json`, and `speaker_notes.json` before rendering. Follow [references/style-system.md](references/style-system.md). Keep paper type, audience, purpose, style, density, Figure treatment, and branding as separate axes.
+Create `deck_brief.json`, `style_spec.json`, `deck_plan.json`, and `speaker_notes.json` before rendering. Follow [references/style-system.md](references/style-system.md) and [references/academic-typography.md](references/academic-typography.md). Keep paper type, audience, purpose, style, density, Figure treatment, and branding as separate axes.
 
-Use `nature_green_journal_club` for the user's approved green journal-club baseline. Otherwise use `academic_blue_nav` by default for a dense Chinese biomedical group meeting unless the user provides a reference or another preset clearly fits better. Present style choices by their Chinese labels when the user asks to choose freely. Validate the chosen contract before authoring:
+Default to `academic_plain`: white page, black type, Chinese in 黑体, English in Arial, and only 24 pt titles, 20 pt subtitles, and 18 pt body. Every slide carries a directory, a title, and a subtitle. Use another preset only when the user names it. A named preset does not replace the typefaces, the three sizes, or the directory–title–subtitle stack. Set `branding` to `none` unless the user supplies a logo. Validate the chosen contract before authoring:
 
 ```bash
 python scripts/validate_style_spec.py --spec /absolute/path/style_spec.json

@@ -1,6 +1,23 @@
 {
   "schema_version": "1.0",
   "presets": {
+    "academic_plain": {
+      "label_zh": "白底黑字·学术页",
+      "status": "default",
+      "default_density": "standard",
+      "allowed_density": ["compact", "standard", "airy"],
+      "default_figure_layout": "panel_first",
+      "allowed_figure_layout": ["panel_first", "mixed", "figure_level"],
+      "palette": {
+        "canvas": "#FFFFFF",
+        "ink": "#000000",
+        "primary": "#000000",
+        "secondary": "#FFFFFF",
+        "accent": "#000000",
+        "rule": "#000000"
+      },
+      "layouts": ["L01_cover_minimal", "L02_question_context", "L03_method_flow", "L04_figure_full_takeaway", "L05_figure_sidebar_metrics", "L06_paired_panels", "L11_narrow_panel_zoom_strip", "L07_full_figure_map", "L08_limitations", "L09_synthesis", "L10_section_bridge"]
+    },
     "nature_green_journal_club": {
       "label_zh": "Nature墨绿·组会精讲版",
       "status": "user_validated_baseline",

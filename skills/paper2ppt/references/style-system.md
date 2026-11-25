@@ -9,8 +9,8 @@ Create `style_spec.json` with these independent axes:
 ```json
 {
   "schema_version": "1.0",
-  "style_id": "academic_blue_nav",
-  "density": "compact",
+  "style_id": "academic_plain",
+  "density": "standard",
   "figure_layout": "panel_first",
   "branding": "auto",
   "paper_type": "methods",
@@ -27,7 +27,13 @@ Create `style_spec.json` with these independent axes:
 
 Validate the file with `scripts/validate_style_spec.py`. The registry is `assets/style-presets.json`.
 
+Read [academic-typography.md](academic-typography.md) before rendering. Typeface, the three sizes, the white page, and the directory–title–subtitle stack are deck-wide. They are not part of the preset choice.
+
 ## Preset routing
+
+### `academic_plain` — 白底黑字·学术页
+
+Default for journal clubs, lab meetings, and paper talks. White canvas, black type, no template and no background. Chinese in 黑体, English in Arial. Every slide has an 18 pt directory, a 24 pt title, and a 20 pt subtitle, then 18 pt body. Prefer `standard + panel_first`. `branding` is `none`.
 
 ### `nature_green_journal_club` — Nature 墨绿·组会精讲版
 
@@ -81,8 +87,9 @@ Use for concise conference reports and one-claim-per-slide evidence sequences. K
 
 Offer Chinese labels rather than internal ids when the user wants to choose:
 
-- Nature 墨绿·组会精讲版 — current validated green baseline;
-- 科研蓝·高密度导航 — dense biomedical Results decks;
+- 白底黑字·学术页 — default academic page;
+- Nature 墨绿·组会精讲版 — only when the user asks for the green version;
+- 科研蓝·高密度导航 — dense biomedical Results decks, only when requested;
 - 医学院·蓝色简约 — defenses, mid-term reports, and institutional talks;
 - 期刊白·极简图证 — one decisive experiment per slide;
 - Nature 编辑部·杂志风 — sparse cross-disciplinary editorial storytelling;
@@ -98,18 +105,13 @@ The catalogue is informed by the user's previously reviewed Xiaohongshu scientif
 
 Apply this order:
 
-1. User-provided reference deck or explicit preset.
-2. User requests the approved green version or a reference-led biomedical journal club → `nature_green_journal_club`.
-3. Formal institutional requirement → `clinical_blue`.
-4. Majority dark-field evidence → `dark_imaging`.
-5. AI, omics, or methods talk with process-heavy evidence → `tech_gradient_blue`.
-6. Cross-disciplinary synthesis with sparse Figures → `editorial_nature` or `warm_beige_review`.
-7. One-result-per-slide, low panel count → `journal_white`.
-8. Dense multi-panel biomedical paper → `academic_blue_nav`.
-9. Explicit request for purple/teal/burgundy restraint → `mono_accent`.
-10. Explicit formal black/red conference direction → `black_red_conference`.
+1. User-provided reference deck or an explicit preset name.
+2. Otherwise `academic_plain`.
+3. A colored preset is used only when the user names it: green → `nature_green_journal_club`; institutional blue → `clinical_blue`; dark-field imaging → `dark_imaging`; methods or omics color → `tech_gradient_blue`; editorial or review color → `editorial_nature` or `warm_beige_review`; one-experiment white variant → `journal_white`; dense blue navigation → `academic_blue_nav`; purple, teal, or burgundy → `mono_accent`; black and red → `black_red_conference`.
 
-When two presets remain plausible, generate two representative slides from the same evidence map before building both full decks.
+Do not infer a colored preset from the paper type. Paper type does not change the white page.
+
+Do not build a second colored deck to compare presets unless the user asks for that comparison.
 
 ## Locked layout registry
 
@@ -133,27 +135,24 @@ Do not invent a new layout merely for visual variety. Add a new archetype only w
 
 ### `compact`
 
-- Slide title: at least 35 pt.
-- Body: at least 16 pt.
-- Figure/panel area: target 62–78% of usable canvas.
+- Type sizes stay 24 / 20 / 18 pt, as in [academic-typography.md](academic-typography.md).
+- Figure/panel area: target 62–78% of the area below the subtitle.
 - At most two primary scientific panels or one panel plus metrics.
 - At most four short audience-facing statements.
 
 ### `standard`
 
-- Slide title: 38–44 pt.
-- Body: 18–22 pt.
-- Figure/panel area: target 58–72%.
+- Type sizes stay 24 / 20 / 18 pt.
+- Figure/panel area: target 58–72% of the area below the subtitle.
 - One dominant Figure group; a second asset only for direct comparison.
 
 ### `airy`
 
-- Slide title: 42–50 pt.
-- Body: 20–24 pt.
-- Figure/panel area: target 48–65%.
+- Type sizes stay 24 / 20 / 18 pt.
+- Figure/panel area: target 48–65% of the area below the subtitle.
 - One claim and one dominant visual.
 
-Shorten text or change layout before shrinking type.
+Shorten text or change layout before shrinking type. Do not raise a title above 24 pt to fill space.
 
 ## Evidence-frame occupancy gate
 

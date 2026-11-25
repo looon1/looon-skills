@@ -22,9 +22,9 @@ Use this reference only when `style_id` is `nature_green_journal_club`, the user
 
 ## Type and density
 
-- Evidence title: approximately 27–35 pt in the accepted reference system; keep it visibly larger than body copy and on one line when possible.
-- Result divider number: visually dominant, normally at least 42 pt.
-- Evidence area: normally 60–75% of usable canvas.
+Typefaces and sizes follow [academic-typography.md](academic-typography.md) even in this preset: 黑体 and Arial, title 24 pt, subtitle 20 pt, body 18 pt. Do not restore the older 27–35 pt titles or a 42 pt divider number.
+
+- Evidence area: normally 60–75% of the area below the subtitle.
 - Visible explanation: at most two short objective result statements. Put methods, reading order, cautious interpretation, and transitions in notes.
 - A small panel centered inside a large empty frame is a failure. Split, reacquire, or use a disclosed locator-plus-zoom treatment.
 
