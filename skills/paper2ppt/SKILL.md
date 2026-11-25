@@ -1,6 +1,6 @@
 ---
 name: paper2ppt
-description: Turn a scientific paper or PDF into a source-grounded Chinese journal-club, lab-meeting, thesis-seminar, or paper-sharing PPTX with auditable Figure extraction, panel-level crops, Results-section argument mapping, complete-main-Figure coverage by default for full-paper journal clubs, and selectable academic visual systems. Use when the user asks for paper PPT, paper2ppt, journal club slides, 文献精讲, 逐图讲解, 主图全部panel, 论文汇报PPT, 拆分论文Figure/panel, 蓝色简约/极简/Nature风/绿色科研PPT, or a presentation that must keep panel labels, axes, legends, scale bars, cohorts, captions, slide claims, and oral notes correctly aligned. Supports rule-only dry runs, PDF-native extraction, OCR/layout-assisted panel proposals, visual review, semantic panel groups, manifest-driven cropping, ten locked style presets, and optional downstream Crafter reconstruction for diagram-like panels.
+description: Turn a scientific paper or PDF into a source-grounded Chinese journal-club, lab-meeting, thesis-seminar, or paper-sharing PPTX with auditable Figure extraction, panel-level crops, Results-section argument mapping, one factual Chinese narration per Results Figure, complete-main-Figure coverage by default for full-paper journal clubs, and selectable academic visual systems. Use when the user asks for paper PPT, paper2ppt, journal club slides, 文献精讲, 逐图讲解, 主图全部panel, 论文汇报PPT, 拆分论文Figure/panel, 蓝色简约/极简/Nature风/绿色科研PPT, or a presentation that must keep panel labels, axes, legends, scale bars, cohorts, captions, slide claims, and oral notes correctly aligned. Supports rule-only dry runs, PDF-native extraction, OCR/layout-assisted panel proposals, visual review, semantic panel groups, manifest-driven cropping, ten locked style presets, and optional downstream Crafter reconstruction for diagram-like panels.
 ---
 
 # Paper2PPT
@@ -13,6 +13,7 @@ Build the evidence chain before building slides. Never let slide layout determin
 - Read [references/detector-routing.md](references/detector-routing.md) before selecting PDF, OCR, VLM, FigEx, SAM, or manual routes.
 - Read [references/deck-workflow.md](references/deck-workflow.md) before planning or creating the PPTX.
 - Read [references/paper-interpretation.md](references/paper-interpretation.md) before writing slide claims, Figure explanations, or speaker notes.
+- Read [references/results-narration.md](references/results-narration.md) before writing any Results Figure narration, visible result copy, or the speaker notes derived from it.
 - Read [references/reference-language-notes.md](references/reference-language-notes.md) when the user supplies a PPTX as a language, density, or speaker-note reference, or requests formal academic oral-report wording.
 - Read [references/precision-journal-club.md](references/precision-journal-club.md) for full-paper journal-club and lab-meeting requests, including 精讲, 逐图讲解, every/main Figure panel, or Results-heading-led structure.
 - Read [references/dry-run-evaluation.md](references/dry-run-evaluation.md) when the user asks to define rules, test the Skill, or evaluate it without producing a PPTX.
@@ -68,7 +69,7 @@ Never substitute another paper, Figure, or low-resolution screenshot silently.
 
 ### 2. Classify the paper and reconstruct its argument
 
-Classify as `discovery`, `methods`, `resource`, `clinical`, `materials`, or `review`. Follow [references/paper-interpretation.md](references/paper-interpretation.md) and create `paper_digest.json`, `argument_map.json`, and `figure_claims.json` before choosing slides. Build a terminology ledger and a claim-evidence table. Use the scientific argument, not manuscript section order, as the deck spine.
+Classify as `discovery`, `methods`, `resource`, `clinical`, `materials`, or `review`. Follow [references/paper-interpretation.md](references/paper-interpretation.md) and create `paper_digest.json`, `argument_map.json`, and `figure_claims.json` before choosing slides. For each in-scope Results Figure, write `narration_zh` in `figure_claims.json` using [references/results-narration.md](references/results-narration.md) before any slide copy. Build a terminology ledger and a claim-evidence table. Use the scientific argument, not manuscript section order, as the deck spine.
 
 Choose `coverage_mode` before selecting evidence:
 
@@ -144,9 +145,9 @@ Inspect `overlay_review.png` and every crop at full size. The script validates a
 
 ### 9. Build the PPTX and oral notes
 
-Follow [references/deck-workflow.md](references/deck-workflow.md). Build a real `.pptx`, add a source-grounded Chinese oral script and source block to every substantive slide, and keep visible Chinese copy concise. Every evidence-slide title must state the result or inference that the displayed evidence supports. Prefer one readable panel plus interpretation over a dense full Figure.
+Follow [references/deck-workflow.md](references/deck-workflow.md) and [references/results-narration.md](references/results-narration.md). Build a real `.pptx`. Results oral scripts and visible result sentences come from that Figure's `narration_zh`: one continuous factual paragraph, setup panels named once, key panels stated with comparison, direction, and source statistic. Do not add a sentence that explains why a panel exists. Keep visible Chinese copy inside the layout budget; put the full paragraph in notes when the slide cannot hold it. Every evidence-slide title must state the result that the displayed evidence supports.
 
-When a Figure is split across slides, write a distinct script for the panels visible on each slide. Never duplicate the full script from the preceding or following slide. Keep the chapter-level Results anchor stable while the assertion title and oral explanation remain panel-specific.
+When a Figure is split across slides, cut `narration_zh` to the panels visible on that slide. Never duplicate the full Figure paragraph onto the preceding or following slide. Keep the chapter-level Results anchor stable while the assertion title and oral explanation remain panel-specific.
 
 For `full_main_figures`, retain the exact Results subsection as the chapter hierarchy and use a panel-specific assertion as the slide title. When the approved reference uses dedicated Results dividers, do not add a redundant micro-anchor to every evidence slide. Panels may share a slide only when all remain readable and their combined role is explicit; split dense panels across additional slides, and allow the same local-conclusion title on adjacent continuation slides. Do not add visible labels such as `解释边界` or `证据边界` unless they exist in the approved reference. Run:
 

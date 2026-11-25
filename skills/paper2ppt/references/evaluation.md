@@ -9,7 +9,8 @@ Evaluate the panel pipeline separately from the slide design.
 - Every inserted Figure/panel has a recorded question, design, observation, inference, limitation, and argument link.
 - Every visible and spoken number is source-verified.
 - Association, prediction, prognosis, mechanism, and causation are not conflated.
-- Speaker notes use natural oral Chinese, define first-use terms, contain a transition, fit the time budget, and end with `[Sources]`.
+- Each in-scope Results Figure has `setup_panels`, `key_panels`, and one `narration_zh`. The paragraph names setup panels once, states key-panel comparisons with source statistics, and does not explain why a panel exists.
+- Results-slide scripts are cuts of that Figure's `narration_zh`. Background, design, route, and closing notes still use natural oral Chinese, define first-use terms, contain a transition, fit the time budget, and end with `[Sources]`. Results notes also end with `[Sources]`.
 - Each evidence-note `covered_panels` set equals the slide plan's `panel_refs`; adjacent split-panel slides do not contain duplicated normalized scripts.
 - Manuscript facts, author interpretation, presenter interpretation, clinical implication, and speculation remain distinguishable.
 - In `full_main_figures`, every authoritative expected panel has a Results assignment, complete explanation, slide-plan entry, and source lineage.

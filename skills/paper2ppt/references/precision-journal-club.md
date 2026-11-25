@@ -61,9 +61,13 @@ Dense panels may occupy more than one slide through disclosed zooms. Preserve th
 
 When two adjacent slides are needed to explain one local conclusion, the assertion title may remain identical. The notes and visible panel set must still be specific to each page.
 
-## 6. Write objective oral notes
+## 6. Write the Results narration, then cut the notes
 
-Speaker notes follow this oral sequence:
+For each main-text Results Figure, write `narration_zh` first and follow [results-narration.md](results-narration.md). That paragraph is the oral source. It states facts in order: material and setup panels, then the comparison, then the key-panel result with n, P, r, or SMD, then one sentence on what the Figure shows. It does not explain why a panel was drawn or how the audience should read it.
+
+Speaker notes for a Results slide are the clauses of `narration_zh` that cover that slide's panels. Keep the same factual register. Use neutral academic Chinese. Avoid promotional adjectives, rhetorical hooks, and phrases such as `这张图告诉我们一个非常重要的故事` or `作者这一步是为了`.
+
+Background, design, route, and closing slides still use this sequence:
 
 1. identify the scientific question and panel coordinate;
 2. state design and comparison;
@@ -73,9 +77,7 @@ Speaker notes follow this oral sequence:
 6. state the evidence boundary;
 7. transition to the next claim.
 
-Use neutral academic Chinese. Avoid promotional adjectives, rhetorical hooks, fake surprise, slogan-like contrast, and phrases such as `这张图告诉我们一个非常重要的故事`. Prefer direct reporting: `图 2d 显示……；作者据此认为……；但该结果仍属于相关性证据。`
-
-For a Figure split across adjacent slides, each note covers only that slide's visible panel set. Reusing the same sources is allowed; reusing the same complete spoken script is a validation failure.
+For a Figure split across adjacent slides, each note covers only that slide's visible panel set. Reusing the same sources is allowed; reusing the same complete Figure narration is a validation failure.
 
 ## 7. Close by reconstructing the full route
 
