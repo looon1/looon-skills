@@ -1,60 +1,89 @@
-# Results figure narration
+# Results narration
 
-Write this before Results slide titles, visible copy, or speaker notes. It is the figure-level source text. Slide scripts are cuts of it, not a second explanation.
+Write this before evidence-slide titles, visible copy, or speaker notes. It is the display-level source text. Slide scripts are cuts of it, not a second explanation.
 
-Use it for every main-text Results Figure in `full_main_figures` and `all_figures`. In `selective` mode, use it for each Results Figure that the deck actually presents.
+Use it for every paper type the deck classifies: `discovery`, `methods`, `resource`, `clinical`, `materials`, and `review`. The sentence spine stays the same. The facts inside it follow that paper's own evidence. Do not rewrite a methods, clinical, materials, resource, or review paper as a biological mechanism study.
 
-## 1. Understand the Figure before marking panels
+## 1. Choose the narration unit
 
-Read that Figure's Results subsection, caption, and the claim it supports in `argument_map.json`. Mark panels only after that reading. Do not treat a low letter as setup or a late letter as the result.
+Narrate each main-text display that carries a claim:
 
-- `setup_panels`: schematic, cohort cartoon, atlas or UMAP, marker dot plot, QC, model timeline, or other panel that only names the material. Mention them once inside the procedure sentence.
-- `key_panels`: comparisons that carry the Figure's claim, including a negative result the paper uses to drop a candidate. These are the only panels that receive a result sentence.
+- a Figure, whether or not its section is titled Results;
+- a Table, Scheme, or equation display when that is the claim and there is no corresponding Figure.
 
-A panel's job is the fact it reports. Do not write why the authors included it, why the audience needs it, or why a later experiment follows. The reader infers that from the sequence of facts.
+The section may be called Results, Experiments, Evaluation, Applications, Findings, or a review theme. Do not skip a display because the heading is different. In `selective` mode, narrate only the displays the deck actually presents.
 
-## 2. Write one continuous narration per Figure
+## 2. Mark panels from the claim, not from the letter
 
-Store it on the Figure record in `figure_claims.json` as `narration_zh`, with `setup_panels` and `key_panels`.
+Read that display's section, caption, and the claim it supports in `argument_map.json`. Then mark `setup_panels` and `key_panels`. A low letter is not automatically setup, and a late letter is not automatically the result. Unlettered displays still get this split: the part that only names the material is setup; the part that carries the claim is key.
 
-One Figure is one connected Chinese paragraph, spoken in order. Do not write a glossary (`图 1A 是……，图 1B 是……`) and do not write a lecture on the slide's purpose.
+`setup_panels` only identify the material. Name them once in the opening clause. Examples, depending on the paper: workflow or architecture diagram, CONSORT or cohort flow, synthesis route, device schematic, notation, search flow, QC, atlas, or model timeline.
+
+`key_panels` are the comparisons, measurements, benchmarks, effects, validations, or evidence maps that the section actually concludes from. A negative or null result is key when the paper uses it to drop a candidate or limit a claim. Only key panels receive a result sentence.
+
+A panel's job is the fact it reports. Do not write why the authors included it, why the audience needs it, or why a later experiment follows.
+
+## 3. Write one continuous narration
+
+Store it on the display record in `figure_claims.json` as `narration_zh`, with `setup_panels` and `key_panels`.
+
+One display is one connected Chinese paragraph, spoken in order. Do not write a glossary (`图 1A 是……，图 1B 是……`) and do not write a lecture on the slide's purpose.
 
 Spine:
 
-1. `首先作者` — material: cohort, model, species, time point, and n when the paper gives them. Name setup panels here in one clause.
-2. `然后` — the analysis or comparison actually performed. Name the assay and the groups. Do not explain the motive.
-3. `发现` — key panels only. For each, state the comparison, the direction, and the statistic that carries it: n, P, r, SMD, or the interval printed in the paper. Keep a negative or null result when it decides the claim.
-4. Closing sentence — what this Figure shows, at the strength of the source. Use `显示` or `放在一起` when the paper shows association. Use `证明` only when the displayed experiment supports that verb.
+1. `首先作者` — the material this display starts from: cohort, model, dataset, system, device, synthesis, trial population, resource, or review scope, plus n or the equivalent count when the paper prints it. Name setup panels here in one clause.
+2. `然后` — the operation actually performed: assay, analysis, benchmark, endpoint analysis, fabrication measurement, validation, or literature comparison. Name the groups, baselines, or axes. Do not explain the motive.
+3. `发现` — key panels only. For each, state the comparison or measurement and the printed fact that carries it. Keep a negative result when it decides the claim.
+4. Closing sentence — what this display shows, at the strength of the source.
 
-Density is a short paragraph, not a caption and not a panel-by-panel tour. Setup panels stay inside the opening clause. Key panels carry the comparison and the source number. Drop axes, color keys, and non-significant cells that do not decide the claim.
+The carrying fact is whatever the paper prints. Do not demand a P value, correlation, or sample size the display does not contain.
 
-Calibrated shape:
+| Paper type | Fact to put in `发现` |
+| --- | --- |
+| `discovery` | group, direction, and the printed n, effect, interval, or test result |
+| `methods` | task, data split, baseline, metric, and the ablation or case result that changes the claim |
+| `resource` | what was built, coverage or size, accession if printed, and the validation metric |
+| `clinical` | population, endpoint, effect, interval, and the safety or bias count the figure shows |
+| `materials` | condition, measured performance, comparator, and the stability or failure result when shown |
+| `review` | scope count, where the cited evidence agrees, and the named conflict; do not narrate the cited experiments as if these authors performed them |
+
+Density is a short paragraph, not a caption and not a panel-by-panel tour. Setup stays in the opening clause. Key panels carry the source fact. Drop axes, color keys, and cells that do not decide the claim.
+
+Shape:
 
 ```text
-首先作者用[队列或模型，n]建立比较，示意图和分群只交代对象（图 1A–C）。然后在[已定义的细胞]中计算[读出]（图 1D–H）。发现[疾病组]的[读出]高于对照（图 1I，P=0.0001），并与[表型]正相关（图 1J，r=0.73，P=0.025）。另一套[独立材料]方向相同（图 1M，P=0.0001）。这些结果把升高的[读出]和[表型]放在一起。
+首先作者用[材料，以及论文给出的数量]建立这一比较，示意图只交代对象（图 1A–C）。然后做[论文实际做的操作]，比较对象是[组别、基线或条件]（图 1D–H）。发现[关键结果：方向和论文印出的数字]（图 1I）。另一套[独立材料或验证]方向相同（图 1J）。这一图把[读出]和[对照结果]放在一起。
 ```
 
-Match this density. A line that only says "内皮机械应力升高" is too short. A sentence that explains "所以后面只盯内皮" is the wrong kind of addition: it states a motive instead of the next fact.
+Match this density in the paper's own measures. `内皮评分高于对照（P=0.0001）` is the right weight for a statistical biology panel. `在 ImageNet 上 Top-1 为 81.2%，比基线高 1.4 个点` is the same weight for a benchmark panel. A line that only says "性能更好" or "内皮应力升高" is too short. A sentence that explains "所以后面只看这个模块" states a motive instead of the next fact.
 
-## 3. Facts stay at source strength
+## 4. Facts stay at source strength
 
-Every cohort, direction, n, and statistic in `narration_zh` must appear in the paper or its caption. Do not add a mechanism, clinical recommendation, or cause the experiment was run.
+Every number, direction, dataset, population, and proper name in `narration_zh` must appear in the paper or its caption. Do not add a mechanism, clinical recommendation, adoption advice, or the reason the experiment was run.
 
-Record the evidence limit in `presenter_boundary`. Do not append a teaching sentence such as `该结果仍属于相关性证据` to the narration, and do not put `解释边界` on the slide. The closing sentence itself must not be stronger than the displayed result.
+Choose the closing verb from the display:
 
-## 4. Derive the deck from the narration
+- `显示` or `放在一起` for association, description, benchmark, and resource validation;
+- `证明` only when that display is an intervention, derivation, or other decisive test the paper's design supports;
+- for a review, state the agreement or the conflict. Do not close with a new mechanism.
+
+Record the evidence limit in `presenter_boundary`. Do not append a teaching sentence such as `该结果仍属于相关性证据`, and do not put `解释边界` on the slide.
+
+## 5. Derive the deck from the narration
 
 - The assertion title of an evidence slide is the result on that slide, not the opening `首先作者` clause.
-- Visible Chinese on the slide stays inside the layout budget. When the paragraph is too long for the slide, keep the key-panel facts in the visible copy and the full paragraph in the notes.
-- When one Figure occupies one slide, `script_zh` is `narration_zh`.
-- When one Figure is split, each slide's `script_zh` keeps only the clauses for `covered_panels`. Keep the same factual register. Do not paste the whole Figure paragraph onto every slide, and do not rewrite the cut as a reading guide (`先看坐标轴……`).
+- Visible Chinese stays inside the layout budget. When the paragraph is too long for the slide, keep the key-panel facts visible and the full paragraph in the notes.
+- When one display occupies one slide, `script_zh` is `narration_zh`.
+- When one display is split, each slide's `script_zh` keeps only the clauses for its panels. Do not paste the whole paragraph onto every slide, and do not rewrite the cut as a reading guide (`先看坐标轴……`).
 - Still end every notes block with `[Sources]`.
-- Background, design, route, and closing slides are not Figure narrations. They keep the ordinary speaker-note contract in [paper-interpretation.md](paper-interpretation.md).
+- Background, design, route, and closing slides are not display narrations. They keep the ordinary speaker-note contract in [paper-interpretation.md](paper-interpretation.md).
 
-## 5. Reject these drafts
+## 6. Reject these drafts
 
-- Panel glossary with no comparison and no statistic.
+- A panel glossary with no carrying fact.
 - Setup panels each given their own "作用" sentence.
 - Motive or audience-purpose sentences: `作者做这一步是为了……`, `这个 panel 用来帮助听众理解……`.
-- A closing sentence that upgrades association to mechanism or causation.
-- The same full Figure paragraph copied onto adjacent slides.
+- A biology statistic forced onto a methods, materials, resource, or review display, or a benchmark score invented for a biology display.
+- A review paragraph that speaks as if the presenting authors ran the studies they cite.
+- A closing sentence stronger than the displayed design.
+- The same full paragraph copied onto adjacent slides.

@@ -49,7 +49,7 @@ Create `figure_claims.json`. For every Figure or selected panel, record:
 - `presenter_boundary`: what the panel cannot establish;
 - `argument_link`: which prior claim it depends on and which next claim it motivates;
 - `source_lineage`: Figure/panel, caption segment, page/section, and asset path.
-- `setup_panels`, `key_panels`, and `narration_zh` for every in-scope Results Figure, written by [results-narration.md](results-narration.md) before slide copy.
+- `setup_panels`, `key_panels`, and `narration_zh` for every in-scope claim display, written by [results-narration.md](results-narration.md) before slide copy. Use the same spine for every paper type.
 
 Do not summarize a multi-panel Figure as one conclusion unless every displayed panel supports that same conclusion. If a panel is only descriptive, label it descriptive rather than causal or prognostic. `narration_zh` is still one paragraph: it names setup panels in the opening clause and states each key panel's fact, without collapsing those facts into a stronger claim.
 
@@ -84,7 +84,7 @@ Create `speaker_notes.json` before PPTX authoring. Each substantive slide contai
 }
 ```
 
-For a Results evidence slide, do not use the reading-guide sequence below. `script_zh` is the matching cut of `narration_zh` from [results-narration.md](results-narration.md): `首先作者` names the material and the setup panels, `然后` states the comparison, `发现` states key-panel facts with their source statistics, and the last sentence states what that evidence shows. Do not add why the panel exists, how to read the axes, or why the next slide is needed.
+For an evidence slide, do not use the reading-guide sequence below. `script_zh` is the matching cut of `narration_zh` from [results-narration.md](results-narration.md): `首先作者` names the material and the setup panels, `然后` states the operation, `发现` states key-panel facts in the measure that paper prints, and the last sentence states what that evidence shows. Do not add why the panel exists, how to read the axes, or why the next slide is needed.
 
 For background, design, route, and closing slides, write for the ear:
 

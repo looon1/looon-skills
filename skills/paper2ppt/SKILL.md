@@ -1,6 +1,6 @@
 ---
 name: paper2ppt
-description: Turn a scientific paper or PDF into a source-grounded Chinese journal-club, lab-meeting, thesis-seminar, or paper-sharing PPTX with auditable Figure extraction, panel-level crops, Results-section argument mapping, one factual Chinese narration per Results Figure, complete-main-Figure coverage by default for full-paper journal clubs, and selectable academic visual systems. Use when the user asks for paper PPT, paper2ppt, journal club slides, 文献精讲, 逐图讲解, 主图全部panel, 论文汇报PPT, 拆分论文Figure/panel, 蓝色简约/极简/Nature风/绿色科研PPT, or a presentation that must keep panel labels, axes, legends, scale bars, cohorts, captions, slide claims, and oral notes correctly aligned. Supports rule-only dry runs, PDF-native extraction, OCR/layout-assisted panel proposals, visual review, semantic panel groups, manifest-driven cropping, ten locked style presets, and optional downstream Crafter reconstruction for diagram-like panels.
+description: Turn a scientific paper or PDF into a source-grounded Chinese journal-club, lab-meeting, thesis-seminar, or paper-sharing PPTX with auditable Figure extraction, panel-level crops, Results-section argument mapping, one factual Chinese narration per claim display for discovery, methods, clinical, resource, materials, and review papers, complete-main-Figure coverage by default for full-paper journal clubs, and selectable academic visual systems. Use when the user asks for paper PPT, paper2ppt, journal club slides, 文献精讲, 逐图讲解, 主图全部panel, 论文汇报PPT, 拆分论文Figure/panel, 蓝色简约/极简/Nature风/绿色科研PPT, or a presentation that must keep panel labels, axes, legends, scale bars, cohorts, captions, slide claims, and oral notes correctly aligned. Supports rule-only dry runs, PDF-native extraction, OCR/layout-assisted panel proposals, visual review, semantic panel groups, manifest-driven cropping, ten locked style presets, and optional downstream Crafter reconstruction for diagram-like panels.
 ---
 
 # Paper2PPT
@@ -69,7 +69,7 @@ Never substitute another paper, Figure, or low-resolution screenshot silently.
 
 ### 2. Classify the paper and reconstruct its argument
 
-Classify as `discovery`, `methods`, `resource`, `clinical`, `materials`, or `review`. Follow [references/paper-interpretation.md](references/paper-interpretation.md) and create `paper_digest.json`, `argument_map.json`, and `figure_claims.json` before choosing slides. For each in-scope Results Figure, write `narration_zh` in `figure_claims.json` using [references/results-narration.md](references/results-narration.md) before any slide copy. Build a terminology ledger and a claim-evidence table. Use the scientific argument, not manuscript section order, as the deck spine.
+Classify as `discovery`, `methods`, `resource`, `clinical`, `materials`, or `review`. Follow [references/paper-interpretation.md](references/paper-interpretation.md) and create `paper_digest.json`, `argument_map.json`, and `figure_claims.json` before choosing slides. For each in-scope claim display, write `narration_zh` in `figure_claims.json` using [references/results-narration.md](references/results-narration.md) before any slide copy. Keep the same sentence spine for every paper type, and fill it with that paper's own evidence. Build a terminology ledger and a claim-evidence table. Use the scientific argument, not manuscript section order, as the deck spine.
 
 Choose `coverage_mode` before selecting evidence:
 
@@ -145,7 +145,7 @@ Inspect `overlay_review.png` and every crop at full size. The script validates a
 
 ### 9. Build the PPTX and oral notes
 
-Follow [references/deck-workflow.md](references/deck-workflow.md) and [references/results-narration.md](references/results-narration.md). Build a real `.pptx`. Results oral scripts and visible result sentences come from that Figure's `narration_zh`: one continuous factual paragraph, setup panels named once, key panels stated with comparison, direction, and source statistic. Do not add a sentence that explains why a panel exists. Keep visible Chinese copy inside the layout budget; put the full paragraph in notes when the slide cannot hold it. Every evidence-slide title must state the result that the displayed evidence supports.
+Follow [references/deck-workflow.md](references/deck-workflow.md) and [references/results-narration.md](references/results-narration.md). Build a real `.pptx`. Oral scripts and visible result sentences come from that display's `narration_zh`: one continuous factual paragraph, setup panels named once, key panels stated with the fact the paper prints for that paper type. Do not add a sentence that explains why a panel exists. Keep visible Chinese copy inside the layout budget; put the full paragraph in notes when the slide cannot hold it. Every evidence-slide title must state the result that the displayed evidence supports.
 
 When a Figure is split across slides, cut `narration_zh` to the panels visible on that slide. Never duplicate the full Figure paragraph onto the preceding or following slide. Keep the chapter-level Results anchor stable while the assertion title and oral explanation remain panel-specific.
 

@@ -8,7 +8,7 @@ Before authoring, freeze seven machine-readable files:
 - `style_spec.json`: validated visual preset, density, Figure treatment, and branding.
 - `paper_digest.json`: source-grounded problem, design, results, terminology, limitations, and exact locations.
 - `argument_map.json`: question → claim → evidence → warrant → scope → limitation → next claim.
-- `figure_claims.json`: per-Figure or per-panel role, design, read order, observation, inference, boundary, lineage, and, for each Results Figure, `setup_panels`, `key_panels`, and `narration_zh` from [results-narration.md](results-narration.md).
+- `figure_claims.json`: per-Figure or per-panel role, design, read order, observation, inference, boundary, lineage, and, for each claim display, `setup_panels`, `key_panels`, and `narration_zh` from [results-narration.md](results-narration.md).
 - `coverage_contract.json`: coverage mode, exact Results ledger, authoritative panel inventory, panel-to-claim mapping, slide-plan coverage, notes coverage, and exceptions.
 - `deck_plan.json`: slide id, assertion title, role, claim, warrant, scope, evidence assets, source lineage, layout id, visible-copy budget, notes purpose, and expected visual hierarchy.
 - `speaker_notes.json`: timed oral Chinese script, transition, first-use terminology, and sources for every substantive slide.
@@ -55,7 +55,7 @@ This example applies only when the user explicitly requests `selective` coverage
 - Put methodological detail, exact statistics, and explanation in speaker notes when it would crowd the slide.
 - Preserve gene/protein names, datasets, metrics, abbreviations, N values, units, and statistical notation exactly.
 - Add a `[Sources]` block to speaker notes for every paper Figure and nontrivial claim.
-- Results Figure copy and notes follow [results-narration.md](results-narration.md). Write `narration_zh` first, then derive visible sentences and `script_zh` from it. Setup panels are named once. Key panels state the comparison, direction, and source statistic. Do not explain why a panel was included.
+- Claim-display copy and notes follow [results-narration.md](results-narration.md) for every paper type. Write `narration_zh` first, then derive visible sentences and `script_zh` from it. Setup panels are named once. Key panels state the fact that paper prints. Do not explain why a panel was included.
 - Other slides follow [paper-interpretation.md](paper-interpretation.md): reading coordinate → observation → interpretation boundary → transition.
 - Do not copy one complete Figure narration onto adjacent slides that split the same Figure. Each script must correspond only to the panels visible on that slide.
 

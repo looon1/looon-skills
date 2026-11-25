@@ -63,7 +63,7 @@ When two adjacent slides are needed to explain one local conclusion, the asserti
 
 ## 6. Write the Results narration, then cut the notes
 
-For each main-text Results Figure, write `narration_zh` first and follow [results-narration.md](results-narration.md). That paragraph is the oral source. It states facts in order: material and setup panels, then the comparison, then the key-panel result with n, P, r, or SMD, then one sentence on what the Figure shows. It does not explain why a panel was drawn or how the audience should read it.
+For each main-text claim display, write `narration_zh` first and follow [results-narration.md](results-narration.md). That paragraph is the oral source for a discovery, methods, resource, clinical, materials, or review paper. It states facts in order: material and setup panels, then the operation, then the key-panel fact in the measure that paper prints, then one sentence on what the display shows. It does not explain why a panel was drawn or how the audience should read it.
 
 Speaker notes for a Results slide are the clauses of `narration_zh` that cover that slide's panels. Keep the same factual register. Use neutral academic Chinese. Avoid promotional adjectives, rhetorical hooks, and phrases such as `这张图告诉我们一个非常重要的故事` or `作者这一步是为了`.
 
