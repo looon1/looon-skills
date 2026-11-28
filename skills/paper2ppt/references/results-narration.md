@@ -88,6 +88,7 @@ This is the only text in the PowerPoint notes pane. The speaker reads it aloud, 
 - Open as the speaker: `我讲这一页的图 1D 和图 1E。` The experiments stay the authors' experiments. Do not say `我收集了样本` for work the speaker did not do.
 - Say only the panels on that page. If one display is split, do not paste `reading_zh` onto each page.
 - Be more explicit than the matching sentences in `reading_zh`: name both groups, the readout, the direction, and every printed n, P, r, or interval on those panels, in full spoken sentences.
+- Name the analysis by the method in the paper. Use Scissor, Seurat, AddModuleScore, Signac, CellChat, or the assay name that was actually run. Do not replace that step with a colloquial verb such as 接到, 收进, 换一套, 对得上, or 送进去.
 - Do not add a motive, a reading guide, or a new limit that `reading_zh` does not already contain. Do not say `这一页的作用是`, `还没有比较结果`, or `所以听众要记住`.
 - Cover, background, and the closing route are also first-person scripts. They say what is on that page. They are not a second copy of a Results paragraph.
 - Do not append `过渡` or `[Sources]` to the notes pane. Keep `transition` and `sources` in the JSON only.
