@@ -69,14 +69,30 @@ Choose the closing verb from the display:
 
 Record the evidence limit in `presenter_boundary`. Do not append a teaching sentence such as `该结果仍属于相关性证据`, and do not put `解释边界` on the slide.
 
-## 5. Derive the deck from the narration
+## 5. Two texts, in this order
 
-- The assertion title of an evidence slide is one short conclusion for the panels on that page, not the opening `首先作者` clause and not `对象：结论`.
-- On an `academic_plain` evidence slide the page shows the bar, that conclusion, and the figure. The paragraph, including printed n, P, r, and intervals, stays in the notes. Do not add a caption or a second text block under the figure.
-- When one display occupies one slide, `script_zh` is `narration_zh`.
-- When one display is split, each slide's `script_zh` keeps only the clauses for its panels. Do not paste the whole paragraph onto every slide, and do not rewrite the cut as a reading guide (`先看坐标轴……`).
-- Still end every notes block with `[Sources]`.
-- Background, design, route, and closing slides are not display narrations. They keep the ordinary speaker-note contract in [paper-interpretation.md](paper-interpretation.md).
+Write both. Do not put the first text into the notes pane.
+
+### 文献解读 `reading_zh`
+
+One paragraph per claim display, before any slide script. This is the extra reading of that display, not the words the speaker will say on a single page.
+
+Write it as what the authors did and what the key comparison found. Use `首先作者` for the material and the operation, then the key-panel facts with the printed numbers, then one closing sentence at the strength of the source. Setup panels are named once inside that paragraph. Do not add a sentence whose only job is to explain why a panel exists.
+
+Keep this paragraph with the display in `figure_claims.json`. It may be longer than one slide. It is not copied onto every slide.
+
+### 演讲稿 `script_zh`
+
+This is the only text in the PowerPoint notes pane. The speaker reads it aloud, word for word, in the first person, at a lab meeting.
+
+- Open as the speaker: `我讲这一页的图 1D 和图 1E。` The experiments stay the authors' experiments. Do not say `我收集了样本` for work the speaker did not do.
+- Say only the panels on that page. If one display is split, do not paste `reading_zh` onto each page.
+- Be more explicit than the matching sentences in `reading_zh`: name both groups, the readout, the direction, and every printed n, P, r, or interval on those panels, in full spoken sentences.
+- Do not add a motive, a reading guide, or a new limit that `reading_zh` does not already contain. Do not say `这一页的作用是`, `还没有比较结果`, or `所以听众要记住`.
+- Cover, background, and the closing route are also first-person scripts. They say what is on that page. They are not a second copy of a Results paragraph.
+- Do not append `过渡` or `[Sources]` to the notes pane. Keep `transition` and `sources` in the JSON only.
+
+The assertion title remains one short conclusion for the panels on that page. The slide face still shows the bar, that title, and the figure. The numbers are spoken, not printed under the figure.
 
 ## 6. Reject these drafts
 

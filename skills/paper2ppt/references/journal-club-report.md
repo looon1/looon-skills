@@ -64,7 +64,7 @@ The 24 pt title is one line. If it wraps, shorten it until it fits. It states th
 
 No subtitle and no caption. Printed n, P, r, intervals, and effect sizes stay in the notes.
 
-`script_zh` keeps only the `narration_zh` clauses for the panels on that slide. `transition` is one sentence. `sources` names the DOI and the figure or section.
+Write `reading_zh` first, one paragraph per figure, as in [results-narration.md](results-narration.md). Then write `script_zh` for each page: first person, read aloud as written, more explicit than the figure paragraph, and limited to the panels on that page. The notes pane contains `script_zh` only.
 
 ## 6. Route and mechanism
 
