@@ -28,9 +28,9 @@ After pptxgenjs writes the file, rewrite every `a:latin`, `a:ea`, and `a:cs` ele
 | --- | --- | --- |
 | Cover Chinese title | 32 pt bold | The article's Chinese title only. Two lines are allowed. |
 | Page title | 24 pt bold | The one conclusion under a bar, and any title on a slide that has no bar. |
-| Black bar | 20 pt bold, white | `背景`, `结果N：…`, or `机制图`. Centered. |
+| Black bar | 20 pt bold, white | `背景`, `结果N：…`, or `机制图`. A full-width bar at the top of the slide. Text centered. |
 | Body | 18 pt | English cover title, background rows, route text. |
-| Footer | 11 pt `#8A8A8A` | Citation on content slides, and the page number. |
+| Footer | 11 pt `#8A8A8A` | Citation at the lower left of content slides. Page number at the lower right. The cover has the page number only. |
 
 Do not add a 20 pt subtitle. Do not use another size. Bold is allowed. Shorten a sentence before shrinking it.
 

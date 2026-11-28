@@ -71,8 +71,8 @@ Record the evidence limit in `presenter_boundary`. Do not append a teaching sent
 
 ## 5. Derive the deck from the narration
 
-- The assertion title of an evidence slide is the result on that slide, not the opening `首先作者` clause.
-- Visible Chinese stays inside the layout budget. When the paragraph is too long for the slide, keep the key-panel facts visible and the full paragraph in the notes.
+- The assertion title of an evidence slide is one short conclusion for the panels on that page, not the opening `首先作者` clause and not `对象：结论`.
+- On an `academic_plain` evidence slide the page shows the bar, that conclusion, and the figure. The paragraph, including printed n, P, r, and intervals, stays in the notes. Do not add a caption or a second text block under the figure.
 - When one display occupies one slide, `script_zh` is `narration_zh`.
 - When one display is split, each slide's `script_zh` keeps only the clauses for its panels. Do not paste the whole paragraph onto every slide, and do not rewrite the cut as a reading guide (`先看坐标轴……`).
 - Still end every notes block with `[Sources]`.

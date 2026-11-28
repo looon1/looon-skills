@@ -68,9 +68,11 @@ Record the absolute PDF path or canonical article URL, title, DOI/PMID when avai
 
 Never substitute another paper, Figure, or low-resolution screenshot silently.
 
+For a literature-report crop, render the PDF page at high DPI and crop that render. Do not crop an embedded JPEG preview out of the PDF. A result that appears only in a supplement, when that supplement is not in the supplied PDF, is out of scope.
+
 ### 2. Classify the paper and reconstruct its argument
 
-Classify as `discovery`, `methods`, `resource`, `clinical`, `materials`, or `review`. Follow [references/paper-interpretation.md](references/paper-interpretation.md) and create `paper_digest.json`, `argument_map.json`, and `figure_claims.json` before choosing slides. For each in-scope claim display, write `narration_zh` in `figure_claims.json` using [references/results-narration.md](references/results-narration.md) before any slide copy. Keep the same sentence spine for every paper type, and fill it with that paper's own evidence. Build a terminology ledger and a claim-evidence table. Use the scientific argument, not manuscript section order, as the deck spine.
+Classify as `discovery`, `methods`, `resource`, `clinical`, `materials`, or `review`. Follow [references/paper-interpretation.md](references/paper-interpretation.md) and create `paper_digest.json`, `argument_map.json`, and `figure_claims.json` before choosing slides. For each in-scope claim display, write `narration_zh` in `figure_claims.json` using [references/results-narration.md](references/results-narration.md) before any slide copy. Keep the same sentence spine for every paper type, and fill it with that paper's own evidence. Build a terminology ledger and a claim-evidence table. The claim table may follow the scientific argument. The visible literature-report deck does not: its Results pages follow the paper's own subsection order, as in [references/journal-club-report.md](references/journal-club-report.md).
 
 Choose `coverage_mode` before selecting evidence:
 
@@ -158,7 +160,7 @@ python scripts/validate_precision_contract.py --contract /absolute/path/coverage
 
 Do not author the PPTX while this validator reports an error.
 
-Close a full-paper explanation with the source study-design Figure or a reconstructed end-to-end technical or evidence route as defined in [references/deck-workflow.md](references/deck-workflow.md). Keep this full technical-route recap in the final one or two slides after all Results evidence; do not place a duplicate route near the beginning unless the user explicitly asks for it. When both a reconstructed route and an author-supplied visual abstract exist, show the route first and the original visual abstract last. Do not substitute two generic limitations and conclusion lists for this recap.
+Close a literature report as in [references/journal-club-report.md](references/journal-club-report.md): after the last Results figure, at most one route slide with no bar, then the author's mechanism figure with the bar `机制图`. Do not open a second design slide for that route, and do not add a separate limitations slide.
 
 Before locking an evidence layout, audit the accepted raster against its planned frame:
 

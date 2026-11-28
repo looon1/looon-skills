@@ -8,12 +8,14 @@ A named colored preset is opt-in. Do not switch to it because a reference image 
 
 ## 1. Work in this order
 
-1. Freeze the PDF: path, title, DOI, year, and whether a publication month is printed. An acceptance date is not a publication month.
+Run [SKILL.md](../SKILL.md) steps 1–8 to freeze the PDF, write `narration_zh`, and crop panels. This file decides which pages exist and what is printed on them. Where it disagrees with an older sentence about deck order, visible statistics, or embedded JPEG crops, follow this file.
+
+1. Freeze the PDF: path, title, DOI, year, and whether a publication month is printed. An acceptance date is not a publication month. A supplement that is not in the file is out of scope.
 2. Classify the paper. Write `narration_zh` for each in-scope claim display before any slide title.
 3. Inventory main-text panels. Crop from a high-DPI page render. Do not crop from embedded preview JPEGs.
-4. Plan the deck in the order in section 2. Do not insert a slide to fill a section that this file omits.
-5. Render, then rewrite OOXML faces as in [academic-typography.md](academic-typography.md).
-6. Read the cover, the background slide, one results figure, and the last mechanism slide at full size before delivery.
+4. Plan pages only in the order in section 2. Do not insert a slide to fill a section that this file omits.
+5. For each Results subsection, reuse one bar on every page of that subsection. Each page title is the conclusion of the panels on that page. Notes are only the matching clauses of `narration_zh`.
+6. Render, rewrite OOXML faces as in [academic-typography.md](academic-typography.md), then read the cover, the background slide, one results figure, and the mechanism slide at full size before delivery.
 
 ## 2. Deck order
 
@@ -58,7 +60,7 @@ The black bar is one centered line:
 
 Number with 结果一 through 结果六, or as many subsections as the paper has. Do not print the other subsections on the same bar. Do not replace the heading with a colloquial summary, and do not drop the heading and leave only `结果一`.
 
-Under the bar, the page title is one short factual conclusion about the panels on that page. It is a sentence, not a keyword list, not a question, and not `对象：结论`. The same local conclusion may repeat when one claim continues onto the next slide.
+Under the bar, the page title is one short factual conclusion about the panels on that page. State the result in one sentence. Do not write `对象：结论`, a keyword list, a question, or `作者把……画成`. The same local conclusion may repeat when one claim continues onto the next slide. Do not reuse another paper's title sentence.
 
 No subtitle. No caption under the figure. Printed statistics stay in the speaker notes.
 

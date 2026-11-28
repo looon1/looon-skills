@@ -81,7 +81,7 @@ For a Figure split across adjacent slides, each note covers only that slide's vi
 
 ## 7. Close by reconstructing the full route
 
-After all required panels have been explained, reserve the final one or two slides for an end-to-end technical or evidence-route recap. In a full-paper explanation, do not place the complete technical-route diagram before the Results chapters unless the user or reference explicitly requires an early methods overview. Reuse a source study-design Figure when it is suitable; otherwise synthesize the route from verified manuscript details. Show how the cohort and specimens produce each assay, how each derived variable supports the next analysis, which branches converge in the final score or conclusion, and where internal or external validation occurs. When the paper also supplies a readable visual abstract or integrated mechanism Figure, the reconstructed route is penultimate and the original source visual abstract is the final slide.
+After all required panels have been explained, close as in [journal-club-report.md](journal-club-report.md). On `academic_plain`, that is at most one text route with no bar, then the author's mechanism figure under the bar `机制图`. Do not insert the study-design figure again as a new slide. Do not place that route before Results unless the user asks for an early methods overview.
 
 Do not imply that every intermediate feature enters the final model. Keep parallel or supporting branches separate when the paper does. A compact evidence-boundary line may replace a full limitations slide unless the user explicitly asks for a critical-appraisal ending.
 
