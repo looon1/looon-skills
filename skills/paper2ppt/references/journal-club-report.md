@@ -22,7 +22,7 @@ Default `full_main_figures` order:
 1. Cover.
 2. One background slide.
 3. Results, in the paper's subsection order. Each subsection starts on its first figure.
-4. At most one reconstructed evidence-route slide, only when no single figure already shows that route. It has no black bar.
+4. At most one reconstructed evidence-route slide, only when no single figure already shows that route. It has no black bar. It may close with one sentence stating the paper's own limit. Do not split that sentence onto another slide.
 5. Last slide: the author's mechanism or visual-abstract figure, when the paper has one.
 
 Do not add these unless the user explicitly asks for them:
