@@ -18,6 +18,7 @@ Build the evidence chain before building slides. Never let slide layout determin
 - Read [references/precision-journal-club.md](references/precision-journal-club.md) for full-paper journal-club and lab-meeting requests, including 精讲, 逐图讲解, every/main Figure panel, or Results-heading-led structure.
 - Read [references/dry-run-evaluation.md](references/dry-run-evaluation.md) when the user asks to define rules, test the Skill, or evaluate it without producing a PPTX.
 - Read [references/style-system.md](references/style-system.md) and [references/academic-typography.md](references/academic-typography.md) before choosing a visual style or writing a deck plan.
+- Read [references/journal-club-report.md](references/journal-club-report.md) before planning a 文献汇报, 文献精讲, journal club, or lab-meeting deck.
 - Read [references/nature-green-journal-club.md](references/nature-green-journal-club.md) when the user asks for the green version, selects `nature_green_journal_club`, or supplies the previously approved green journal-club reference.
 - Read [references/evaluation.md](references/evaluation.md) before final delivery.
 
@@ -85,7 +86,7 @@ Treat “没有把所有的图都用上” or “补齐全部子图” as a cove
 
 Create `deck_brief.json`, `style_spec.json`, `deck_plan.json`, and `speaker_notes.json` before rendering. Follow [references/style-system.md](references/style-system.md) and [references/academic-typography.md](references/academic-typography.md). Keep paper type, audience, purpose, style, density, Figure treatment, and branding as separate axes.
 
-Default to `academic_plain`: white page, black type, Chinese in 黑体, English in Arial, and only 24 pt titles, 20 pt subtitles, and 18 pt body. Every slide carries a directory, a title, and a subtitle. Use another preset only when the user names it. A named preset does not replace the typefaces, the three sizes, or the directory–title–subtitle stack. Set `branding` to `none` unless the user supplies a logo. Validate the chosen contract before authoring:
+Default to `academic_plain` and follow [references/journal-club-report.md](references/journal-club-report.md): white page, black type, Chinese in 黑体, English in Arial, a cover with the Chinese title largest, one background slide, Results bars in the paper's own subsection order, and no directory, subtitle, design slide, or per-result overview. Use another preset only when the user names it. A named preset does not replace the typefaces. Set `branding` to `none` unless the user supplies a logo. Validate the chosen contract before authoring:
 
 ```bash
 python scripts/validate_style_spec.py --spec /absolute/path/style_spec.json
@@ -147,9 +148,9 @@ Inspect `overlay_review.png` and every crop at full size. The script validates a
 
 Follow [references/deck-workflow.md](references/deck-workflow.md) and [references/results-narration.md](references/results-narration.md). Build a real `.pptx`. Oral scripts and visible result sentences come from that display's `narration_zh`: one continuous factual paragraph, setup panels named once, key panels stated with the fact the paper prints for that paper type. Do not add a sentence that explains why a panel exists. Keep visible Chinese copy inside the layout budget; put the full paragraph in notes when the slide cannot hold it. Every evidence-slide title must state the result that the displayed evidence supports.
 
-When a Figure is split across slides, cut `narration_zh` to the panels visible on that slide. Never duplicate the full Figure paragraph onto the preceding or following slide. Keep the chapter-level Results anchor stable while the assertion title and oral explanation remain panel-specific.
+When a Figure is split across slides, cut `narration_zh` to the panels visible on that slide. Never duplicate the full Figure paragraph onto the preceding or following slide. The black bar keeps that Results subsection heading. The page title and the oral notes stay specific to the panels on the page.
 
-For `full_main_figures`, retain the exact Results subsection as the chapter hierarchy and use a panel-specific assertion as the slide title. When the approved reference uses dedicated Results dividers, do not add a redundant micro-anchor to every evidence slide. Panels may share a slide only when all remain readable and their combined role is explicit; split dense panels across additional slides, and allow the same local-conclusion title on adjacent continuation slides. Do not add visible labels such as `解释边界` or `证据边界` unless they exist in the approved reference. Run:
+For `full_main_figures`, start each Results subsection on its first figure. The bar is `结果N：` plus the subsection heading. Do not insert a divider or 总述 slide. Panels may share a slide only when all remain readable and their combined role is explicit; split dense panels across additional slides, and allow the same local-conclusion title on adjacent continuation slides. Do not add visible labels such as `解释边界` or `证据边界`. Run:
 
 ```bash
 python scripts/validate_precision_contract.py --contract /absolute/path/coverage_contract.json

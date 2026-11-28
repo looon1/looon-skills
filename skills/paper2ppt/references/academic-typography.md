@@ -1,6 +1,10 @@
 # Academic slide chrome
 
-Apply this to every paper type and every preset. A colored preset, a reference deck, or a dense Figure does not change the typeface, the three sizes, the white page, or the three text roles. The only exception is a user sentence that explicitly replaces one of these rules.
+This file is the default chrome for `academic_plain`. Read [journal-club-report.md](journal-club-report.md) for the slide order of a literature report.
+
+A colored preset is used only when the user names it. It keeps 黑体 and Arial, and it follows its own color file. It does not import the black bar, the 32 pt cover, or the 11 pt footer from this file.
+
+The only other exception is a user sentence that explicitly replaces one rule below.
 
 ## 1. Typefaces
 
@@ -16,40 +20,46 @@ In OOXML and pptxgenjs:
 - Do not write `pitchFamily` or `charset` on these faces.
 - Set the run language to `zh-CN`.
 
-## 2. Three sizes for the whole deck
+After pptxgenjs writes the file, rewrite every `a:latin`, `a:ea`, and `a:cs` element to those faces and strip `charset` and `pitchFamily`. Replace `lang="en-US"` with `lang="zh-CN"`.
 
-The deck uses only these sizes. Do not pick another size inside or outside this set. Titles stay in the 20–28 pt band by using the two locked title sizes; nothing is larger than 24 pt.
+## 2. Sizes
 
 | Role | Size | Use |
 | --- | --- | --- |
-| 大标题 | 24 pt | The one-line title on every slide, including the cover |
-| 小标题 | 20 pt | The one-line subtitle on every slide |
-| 正文 | 18 pt | Directory, body, figure notes, takeaway, footer, page number, and source line |
+| Cover Chinese title | 32 pt bold | The article's Chinese title only. Two lines are allowed. |
+| Page title | 24 pt bold | The one conclusion under a bar, and any title on a slide that has no bar. |
+| Black bar | 20 pt bold, white | `背景`, `结果N：…`, or `机制图`. Centered. |
+| Body | 18 pt | English cover title, background rows, route text. |
+| Footer | 11 pt `#8A8A8A` | Citation on content slides, and the page number. |
 
-Bold is allowed. A second size is not. Shorten the sentence before shrinking the type. Do not enlarge a cover, a section number, or a divider above 24 pt.
+Do not add a 20 pt subtitle. Do not use another size. Bold is allowed. Shorten a sentence before shrinking it.
 
 ## 3. White page, black type
 
-Canvas is `#FFFFFF`. Text, directory, title, subtitle, and rules are `#000000`.
+Canvas is `#FFFFFF`. Titles, body, and rules are `#000000`. The results bar is `#000000` with white type. The footer is `#8A8A8A`.
 
-Do not add a template, background image, gradient, texture, colored sidebar, tinted card, or decorative header bar. Academic slides are a white page with black type and the paper's own figures. Leave figure pixels in their source colors. Do not recolor a plot to match a theme.
+Do not add a template, background image, gradient, texture, colored sidebar, or tinted card. A reference cover that uses a colored wave is a placement reference only. Leave figure pixels in their source colors.
 
-`branding` stays `none` unless the user supplies a logo and asks for it. A logo does not add a background.
+`branding` stays `none` unless the user supplies a logo and asks for it.
 
-## 4. Every slide has a directory, a title, and a subtitle
+## 4. What each slide carries
 
-This includes the cover, section transitions, evidence slides, and the closing slide. A single contents slide does not replace the directory on later slides.
+There is no directory line and no subtitle.
 
-Place them in this order, all left-aligned on the white page:
+- Cover: 32 pt Chinese title, 18 pt English title, year and journal at the bottom. No bar.
+- Background: bar `背景`, then a 24 pt conclusion, then ruled 18 pt rows.
+- Each Results figure: bar `结果N：` plus that subsection's heading, then a 24 pt conclusion, then the figure.
+- Mechanism figure: bar `机制图`, then the complete drawing. No second title.
+- A reconstructed route, if kept: 24 pt title and centered 18 pt lines. No bar.
 
-1. Directory, 18 pt. One line listing the talk's sections in argument order. Set the current section in bold. Keep the other sections in regular type. No color chip, pill, or underline bar.
-2. Title, 24 pt. One sentence that summarizes this page.
-3. Subtitle, 20 pt. One sentence that says where this page sits in the argument: the Figure, comparison, method step, or subsection. The audience should be able to follow the talk from the subtitle alone.
+The page title is one short factual conclusion. Reject `对象：结论`, a keyword list, a question used as the only title, and `作者把…画成`.
 
-Then the evidence or body at 18 pt.
+## 5. Figure placement
 
-The title is the page summary. The subtitle is the local step. Do not repeat the title in the subtitle, and do not use either line for a slogan.
+Crop from the page render through the accepted panel box. Then trim only the outer near-white margin. Do not trim white that belongs inside a plot.
 
-## 5. What still belongs to the preset
+Center the trimmed raster in the area under the title and above the footer. Center the drawing, not a padded canvas. A wide short figure stays vertically centered. A mechanism crop is complete when every author label is inside the image and neighboring panels are not.
 
-A preset may change Figure placement and how many panels share a slide. It may not change the typefaces, the three sizes, the white canvas, the black type, or the directory–title–subtitle stack. If the user explicitly asks for `nature_green_journal_club` or another colored preset, keep that preset's layout rules and still apply this file to type and chrome.
+## 6. What still belongs to a named preset
+
+A named colored preset may change color and figure placement. It may not change the typefaces in section 1. It does not replace this file while `academic_plain` is selected.

@@ -18,9 +18,9 @@ Evaluate the panel pipeline separately from the slide design.
 ## Contract and style metrics
 
 - `style_spec.json` passes the bundled validator.
-- Chinese runs use 黑体 and Latin runs use Arial. The only sizes on the slide are 24 pt for the title, 20 pt for the subtitle, and 18 pt for every other text run.
-- The canvas is white and the type is black, unless the user explicitly named a colored preset. No template, background image, or decorative header is present.
-- Every slide, including the cover and the closing slide, shows a directory, a title, and a subtitle.
+- Chinese runs use 黑体 and Latin runs use Arial. `academic_plain` uses only the sizes in [academic-typography.md](academic-typography.md): 32 pt cover title, 24 pt page title, 20 pt bar, 18 pt body, and 11 pt footer.
+- The canvas is white and the type is black, unless the user explicitly named a colored preset. No template or background image is present. The only filled bar is the black `背景`, `结果N：…`, or `机制图` bar.
+- The cover shows the Chinese title, the English title, and the year plus journal. It has no directory and no subtitle. Results slides have the subsection bar and one conclusion title, not a directory or a subtitle.
 - Every slide uses a layout permitted by the selected preset.
 - Density stays inside the preset contract without sub-minimum type.
 - Palette and accent variant match the registered preset.

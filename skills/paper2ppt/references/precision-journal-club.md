@@ -31,9 +31,9 @@ Coverage is calculated against the authoritative expected-label set, not against
 
 Create an ordered Results ledger from the paper's exact subsection headings. Each panel receives one primary `result_section_id`; secondary links are optional. Preserve the exact English source heading in planning data and provide a faithful Chinese section label.
 
-Use the paper's Results subsections as the visible chapter hierarchy. When the selected reference deck uses dedicated chapter dividers, render each Results subsection as a large divider and keep only one panel-specific assertion title on subsequent evidence slides. Do not repeat a second micro-heading on every evidence slide merely to restate the chapter name. When no divider is used, a compact Results anchor may remain above the assertion title.
+Use the paper's Results subsections as the visible chapter hierarchy. On `academic_plain`, the chapter label is the black bar `结果N：` plus the Chinese heading, and the next slide is that subsection's first figure. Do not add a divider or 总述 slide. Do not repeat the heading again as a subtitle. Evidence-slide titles state the local observation supported by the visible panels, in one short conclusion, not as `对象：结论`.
 
-The Results chapter label must be visually larger and more prominent than utility labels, page numbers, Figure tags, and footers. Evidence-slide titles state the local observation or scoped inference supported by the visible panels.
+The bar is larger in contrast than the footer and the page number. It does not have to be a larger point size than the 24 pt page title.
 
 Do not use only `Figure 3`, `主要结果`, `关键发现`, or a generic question as the slide title. Do not force a stronger claim than the panel supports merely to make the title sound decisive.
 
@@ -94,7 +94,7 @@ Do not imply that every intermediate feature enters the final model. Keep parall
 - every panel has a complete claim record and source lineage;
 - every panel appears in the slide plan;
 - every evidence slide has a Results anchor and assertion title;
-- when dedicated Results dividers are used, the divider plus the evidence-slide assertion title satisfies the hierarchy requirement; a repeated micro-anchor is not required;
+- on `academic_plain`, the anchor is the `结果N：` bar and there is no divider slide; a named preset may still use its own divider;
 - every substantive slide has notes before PPTX authoring;
 - accepted crops preserve labels, axes, legends, scale bars, sample sizes, and statistical annotations;
 - every exception and low-confidence crop is disclosed.

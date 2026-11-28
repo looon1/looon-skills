@@ -27,13 +27,13 @@ Create `style_spec.json` with these independent axes:
 
 Validate the file with `scripts/validate_style_spec.py`. The registry is `assets/style-presets.json`.
 
-Read [academic-typography.md](academic-typography.md) before rendering. Typeface, the three sizes, the white page, and the directory–title–subtitle stack are deck-wide. They are not part of the preset choice.
+Read [academic-typography.md](academic-typography.md) and [journal-club-report.md](journal-club-report.md) before rendering. Typeface and the white page are deck-wide. The black bar, cover size, and footer size belong to `academic_plain`, not to a named colored preset.
 
 ## Preset routing
 
 ### `academic_plain` — 白底黑字·学术页
 
-Default for journal clubs, lab meetings, and paper talks. White canvas, black type, no template and no background. Chinese in 黑体, English in Arial. Every slide has an 18 pt directory, a 24 pt title, and a 20 pt subtitle, then 18 pt body. Prefer `standard + panel_first`. `branding` is `none`.
+Default for journal clubs, lab meetings, and paper talks. White canvas, black type, no template and no background. Chinese in 黑体, English in Arial. Cover, background, Results bar, and mechanism bar follow [journal-club-report.md](journal-club-report.md). There is no directory line and no subtitle. Prefer `standard + panel_first`. `branding` is `none`.
 
 ### `nature_green_journal_club` — Nature 墨绿·组会精讲版
 
@@ -135,24 +135,24 @@ Do not invent a new layout merely for visual variety. Add a new archetype only w
 
 ### `compact`
 
-- Type sizes stay 24 / 20 / 18 pt, as in [academic-typography.md](academic-typography.md).
-- Figure/panel area: target 62–78% of the area below the subtitle.
+- Type sizes stay those in [academic-typography.md](academic-typography.md).
+- Figure/panel area: target 62–78% of the area below the page title.
 - At most two primary scientific panels or one panel plus metrics.
 - At most four short audience-facing statements.
 
 ### `standard`
 
-- Type sizes stay 24 / 20 / 18 pt.
-- Figure/panel area: target 58–72% of the area below the subtitle.
+- Type sizes stay those in [academic-typography.md](academic-typography.md).
+- Figure/panel area: target 58–72% of the area below the page title.
 - One dominant Figure group; a second asset only for direct comparison.
 
 ### `airy`
 
-- Type sizes stay 24 / 20 / 18 pt.
-- Figure/panel area: target 48–65% of the area below the subtitle.
+- Type sizes stay those in [academic-typography.md](academic-typography.md).
+- Figure/panel area: target 48–65% of the area below the page title.
 - One claim and one dominant visual.
 
-Shorten text or change layout before shrinking type. Do not raise a title above 24 pt to fill space.
+Shorten text or change layout before shrinking type. The 32 pt size is only the cover Chinese title.
 
 ## Evidence-frame occupancy gate
 

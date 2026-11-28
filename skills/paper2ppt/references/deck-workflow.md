@@ -47,8 +47,8 @@ This example applies only when the user explicitly requests `selective` coverage
 ## Slide copy
 
 - Default to a neutral academic-reporting register for journal clubs, lab meetings, and conference presentations.
-- Evidence-slide titles should state the source-grounded result or scoped inference that the displayed evidence supports. Prefer forms such as `N=421 扩展队列中 AUC 降至 0.61` over rhetorical questions, slogans, metaphors, promotional claims, or generic section labels.
-- Use conventional academic section labels where useful: `研究背景`, `研究目的`, `研究设计`, `主要结果`, `局限性`, `结论`.
+- Evidence-slide titles should state the source-grounded result that the displayed evidence supports, as one short conclusion. Prefer `内皮机械应力评分与纤维化程度正相关` over `对象：结论`, a rhetorical question, a slogan, or a generic section label.
+- For a literature report, the only section labels on the page are `背景`, `结果N：` plus that subsection heading, and `机制图` on the last schematic. Do not add a default 研究设计 slide. Follow [journal-club-report.md](journal-club-report.md).
 - Do not use production-language headings such as `关键点`, `为什么重要`, `被支持`, `尚未被支持`, or `下一步` unless the user explicitly requests a critical-appraisal or teaching format.
 - Distinguish reported results from presenter interpretation. Put interpretation in a clearly labeled discussion block or speaker notes; do not phrase it as a source result.
 - Keep visible Chinese text concise and audience-facing.
