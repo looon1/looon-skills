@@ -87,7 +87,7 @@ This is the only text in the PowerPoint notes pane. The speaker reads it aloud i
 
 - Open as the speaker: `我讲这一页的图 1D 和图 1E。` The experiments stay the authors' experiments. Do not say `我收集了样本` for work the speaker did not do.
 - Say only the panels on that page. If one display is split, do not paste `reading_zh` onto each page.
-- Be more explicit than the matching sentences in `reading_zh`: name both groups, the readout, the direction, and every printed n, P, r, or interval on those panels, in full spoken sentences.
+- Be more explicit than the matching sentences in `reading_zh` about the groups, the readout, and the direction. Do not read P values, r, intervals, I², or effect-size numbers aloud. Say `显著` or `没有显著差别`. Those numbers stay in `reading_zh`.
 - When a step has a named method, put the name and a short gloss in parentheses after the plain sentence, for example `按用力肺活量区分表型（Scissor：将单核数据与批量转录组整合后做表型回归）`. The sentence must still read clearly if the parentheses are skipped. Do not replace the step with a colloquial verb such as 接到 or 收进, and do not make the method the only clause.
 - Do not add a motive, a reading guide, or a new limit that `reading_zh` does not already contain. Do not say `这一页的作用是`, `还没有比较结果`, or `所以听众要记住`.
 - Cover, background, and the closing route are also first-person scripts. They say what is on that page. They are not a second copy of a Results paragraph.
