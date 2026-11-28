@@ -21,6 +21,7 @@ Evaluate the panel pipeline separately from the slide design.
 - Chinese runs use 黑体 and Latin runs use Arial. `academic_plain` uses only the sizes in [academic-typography.md](academic-typography.md): 32 pt cover title, 24 pt page title, 20 pt bar, 18 pt body, and 11 pt footer.
 - The canvas is white and the type is black, unless the user explicitly named a colored preset. No template or background image is present. The only filled bar is the black `背景`, `结果N：…`, or `机制图` bar.
 - The cover shows the Chinese title, the English title, and the year plus journal. It has no directory and no subtitle. Results slides have the subsection bar and one conclusion title, not a directory or a subtitle.
+- An `academic_plain` literature report also passes every item in [journal-club-report.md](journal-club-report.md) section 7. A failed item blocks delivery.
 - Every slide uses a layout permitted by the selected preset.
 - Density stays inside the preset contract without sub-minimum type.
 - Palette and accent variant match the registered preset.

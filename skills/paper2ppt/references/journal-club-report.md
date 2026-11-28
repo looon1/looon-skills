@@ -40,37 +40,53 @@ Design facts stay in the speaker notes of the background slide or of the first f
 
 ## 3. Cover
 
-Three centered blocks on a white page, and nothing else in the middle:
+Three centered blocks, and no other text in the middle of the page:
 
-1. Largest line: the article's Chinese title. If the PDF has no Chinese title, translate the English title and do not shorten it into a slogan.
-2. Smaller line: the English title, unbroken as a slogan and not set in the title size.
-3. Bottom: the publication year, plus the month only when the PDF prints a publication month, then the journal name.
+1. Chinese title, 32 pt bold. If the PDF has no Chinese title, translate the full English title. Break only at a phrase boundary. Do not replace it with a shorter topic label.
+2. English title, 18 pt, not bold. Break so the last line contains more than one word.
+3. Year, then the journal name, each on its own 18 pt centered line. The year is `YYYY年`. Add `M月` only when the PDF header prints a publication month. A Received or Accepted date is not that month.
 
-No author cards, no DOI line, no black bar, and no colored footer wave. A page number may sit in the corner.
+No author cards, no DOI line, no black bar, and no colored wave. The cover footer is the page number only.
 
 ## 4. Background slide
 
-The black bar reads `背景`. Under it, one short conclusion sentence is the page title. The body is a few factual sentences from the introduction, each in its own ruled row with a short label such as `01`. Do not leave the sentences floating in an empty page, and do not add a second subtitle.
+The bar text is exactly `背景`. The 24 pt title is one conclusion about the open question, with no colon. Under it, place two to four rows. Each row is a white rectangle with a 1.25 pt black stroke and a black strip on its left edge. The label is `01`, `02`, `03`, or `04`, at 20 pt bold. The sentence is 18 pt and comes from the introduction: what the disease or problem is, what is already known, and what evidence is missing. Do not put Results numbers in these rows. Center the row group between the title and the footer.
 
 ## 5. Results slides
 
-The black bar is one centered line:
+The bar is one centered line. Its text matches this pattern and no other:
 
-`结果一：` plus a faithful academic Chinese rendering of that subsection's own heading.
+`结果` + a Chinese numeral (`一` `二` `三` `四` `五` `六` `七` `八` `九` `十`) + the fullwidth colon `：` + the heading.
 
-Number with 结果一 through 结果六, or as many subsections as the paper has. Do not print the other subsections on the same bar. Do not replace the heading with a colloquial summary, and do not drop the heading and leave only `结果一`.
+Do not write `结果1` or a halfwidth colon. The heading translates that subsection heading. Keep its gene symbols, numbers, and verb. Do not add a mechanism the heading does not name, and do not drop the heading. Copy that exact string onto every slide of the subsection. The first slide of the subsection is a figure.
 
-Under the bar, the page title is one short factual conclusion about the panels on that page. State the result in one sentence. Do not write `对象：结论`, a keyword list, a question, or `作者把……画成`. The same local conclusion may repeat when one claim continues onto the next slide. Do not reuse another paper's title sentence.
+The 24 pt title is one line. If it wraps, shorten it until it fits. It states the outcome on that page. It contains no colon. Reject `对象：结论`, a keyword list, a question, and `作者把……画成`. The same title may repeat on the next slide of the same local claim. Do not reuse a title from another paper.
 
-No subtitle. No caption under the figure. Printed statistics stay in the speaker notes.
+No subtitle and no caption. Printed n, P, r, intervals, and effect sizes stay in the notes.
 
-The notes for that slide are only the clauses of `narration_zh` that match the panels on the page.
+`script_zh` keeps only the `narration_zh` clauses for the panels on that slide. `transition` is one sentence. `sources` names the DOI and the figure or section.
 
-## 6. Last mechanism slide
+## 6. Route and mechanism
 
-When the paper draws a mechanism or visual abstract, the last slide's black bar is the word `机制图`. The crop includes every label on that drawing. Do not use the long conclusion as the bar, and do not leave a neighboring panel inside the crop.
+The route slide, when used, has a 24 pt title and centered 18 pt lines. It has no bar. It may end with one sentence of the limit the paper itself states. Do not add a second slide for that sentence.
 
-## 7. Review corrections that stay rejected
+When the paper draws a mechanism or visual abstract, it is the last slide. The bar text is exactly `机制图`. There is no 24 pt title under the bar. The crop passes the mechanism test in [academic-typography.md](academic-typography.md).
+
+## 7. Accept the deck only when all of these hold
+
+Fail the delivery if any item fails. Check the PPTX, not the plan alone.
+
+- Slide 1 has the Chinese title, the English title, the year, and the journal, and its first text run is not a bar.
+- Slide 2 begins with exactly `背景`, then one conclusion, then numbered rows.
+- No slide uses `研究设计`, `研究背景`, or `路线` as a bar, and no Results subsection opens on a text-only overview.
+- Every Results bar matches the pattern in section 5, and consecutive slides of one subsection repeat that bar unchanged.
+- Result page titles contain no `：`.
+- The last slide begins with exactly `机制图` when the paper has a mechanism drawing, and that drawing includes its own labels.
+- East-Asian face is `Heiti SC`, Latin face is `Arial`, language is `zh-CN`, and no run has `charset` or `pitchFamily`.
+- The only font sizes are 32, 24, 20, 18, and 11 pt.
+- A supplement absent from the supplied PDF is not stated as a result.
+
+## 8. Review corrections that stay rejected
 
 These were tried and then rejected. Do not restore them on a later paper:
 

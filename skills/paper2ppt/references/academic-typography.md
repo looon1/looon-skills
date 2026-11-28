@@ -56,9 +56,13 @@ The page title is one short factual conclusion. Reject `对象：结论`, a keyw
 
 ## 5. Figure placement
 
-Crop from the page render through the accepted panel box. Then trim only the outer near-white margin. Do not trim white that belongs inside a plot.
+Render the source page at 150 DPI or higher and crop the accepted panel box from that render.
 
-Center the trimmed raster in the area under the title and above the footer. Center the drawing, not a padded canvas. A wide short figure stays vertically centered. A mechanism crop is complete when every author label is inside the image and neighboring panels are not.
+Trim only the outer margin. A pixel is margin when every channel is at least 248. After the content box is found, add 16 px of padding and stop at the image edge. If the content box is already within 2 px of every edge, do not trim. Do not remove white that sits inside a plot, a gel, or a schematic.
+
+Center the trimmed raster in the rectangle that starts 0.12 in under the page title, ends 0.20 in above the footer, and has equal left and right margins. Use contain. Do not align the image to the top of that rectangle. A short wide figure stays in the vertical center of the rectangle.
+
+A mechanism crop passes only when every word drawn on that schematic is fully inside the image and no neighboring axis, blot, or panel letter remains.
 
 ## 6. What still belongs to a named preset
 
